@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Niff</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="bg3d" aria-hidden="true"></canvas>
+    <div class="cosmic-dust" aria-hidden="true"></div>
+    <div id="warpFlash" class="warp-flash" aria-hidden="true"></div>
+
+    <button id="musicToggle" class="music-toggle" aria-label="Toggle music">
+      <span id="musicIcon">♪</span>
+    </button>
+
+    <nav id="timeline" class="timeline" aria-label="Progress">
+      <div class="timeline-dot active" data-room="0"></div>
+      <div class="timeline-line"></div>
+      <div class="timeline-dot" data-room="1"></div>
+      <div class="timeline-line"></div>
+      <div class="timeline-dot" data-room="2"></div>
+      <div class="timeline-line"></div>
+      <div class="timeline-dot" data-room="3"></div>
+      <div class="timeline-line"></div>
+      <div class="timeline-dot" data-room="4"></div>
+    </nav>
+
+    <button id="cornerPipe" class="corner-pipe" aria-label="Secret pipe">
+      <img src="assets/easter-eggs/pipe-icon.png" alt="" />
+    </button>
+    <img id="cornerLuigi" class="corner-luigi" src="assets/easter-eggs/luigi-mini.png" alt="" />
+
+    <!-- Flower Presentation Overlay -->
+    <div id="flowerPresentation" class="flower-presentation">
+      <div class="flower-glow"></div>
+      <div class="flower-stage">
+        <canvas id="flowerCanvas"></canvas>
+        <div class="flower-sparkles" id="flowerSparkles"></div>
+        <p class="flower-message">For you. Forever. 🌸</p>
+      </div>
+      <button id="flowerClose" class="flower-close">✕</button>
+    </div>
+
+    <section id="portalIntro" class="portal-intro">
+      <div class="portal-card">
+        <p class="tag">Just for you</p>
+        <h1>Hey Niff.</h1>
+        <p class="lead">
+          I made this little corner of the internet for us. Nothing fancy, just a few things I wanted to show you. Ready when you are.
+        </p>
+        <button id="enterDimension" class="btn btn-primary">Let's go</button>
+        <p id="travelStatus" class="travel-status">take your time</p>
+      </div>
+    </section>
+
+    <main id="roomStage" class="room-stage locked">
+      <section class="room is-active" data-room="0">
+        <article class="card room-card">
+          <p class="tag">First things first</p>
+          <h2>Where do we start?</h2>
+          <p class="lead">Pick whichever one's calling you. The rest will follow.</p>
+          <div class="token-actions">
+            <button id="tokenWord" class="btn">Something I wrote</button>
+            <button id="tokenFlower" class="btn">A flower (kinda)</button>
+            <button id="tokenMoment" class="btn">Some memories</button>
+          </div>
+          <p id="tokenHint" class="soft-text">no wrong answers here</p>
+        </article>
+      </section>
+
+      <section class="room token-room" data-room="1">
+        <article class="card room-card">
+          <p class="tag js-token-tag">Token 1</p>
+          <h2 class="js-token-title">...</h2>
+          <p class="lead js-token-lead"></p>
+          <div class="js-token-body"></div>
+        </article>
+      </section>
+
+      <section class="room token-room" data-room="2">
+        <article class="card room-card">
+          <p class="tag js-token-tag">Token 2</p>
+          <h2 class="js-token-title">...</h2>
+          <p class="lead js-token-lead"></p>
+          <div class="js-token-body"></div>
+        </article>
+      </section>
+
+      <section class="room token-room" data-room="3">
+        <article class="card room-card">
+          <p class="tag js-token-tag">Token 3</p>
+          <h2 class="js-token-title">...</h2>
+          <p class="lead js-token-lead"></p>
+          <div class="js-token-body"></div>
+        </article>
+      </section>
+
+      <section class="room" data-room="4">
+        <article class="card room-card">
+          <p class="tag">One more thing</p>
+          <h2>So... Valentine's Day is tomorrow.</h2>
+          <p class="lead">I figured I should probably ask properly.</p>
+          <div class="actions">
+            <button id="yesBtn" class="btn btn-primary">Obviously yes</button>
+            <button id="noBtn" class="btn">Hmm let me think</button>
+          </div>
+          <p id="answerText" class="answer"></p>
+          <button id="replayBtn" class="btn replay-btn">Start over ↺</button>
+        </article>
+      </section>
+
+      <nav class="hud" aria-label="Room controls">
+        <button id="prevRoom" class="btn">Back</button>
+        <p id="roomCounter" class="hud-counter">1 / 5</p>
+        <button id="nextRoom" class="btn btn-primary">Next room</button>
+      </nav>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
